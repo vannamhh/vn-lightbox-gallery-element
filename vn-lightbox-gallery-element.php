@@ -1,11 +1,13 @@
 <?php
 /**
  * Plugin Name: VN Lightbox Gallery Element
- * Plugin URI: https://wpmasterynow.com/
- * Description: Custom Flatsome UX Builder element để hiển thị gallery với lightbox từ dữ liệu MetaBox
+ * Plugin URI: https://github.com/vannamhh/vn-lightbox-gallery-element
+ * Description: Flatsome UX Builder element that displays image and video galleries from Meta Box fields in a lightbox.
  * Version: 4.6.0
- * Author: VN
- * Author URI: https://wpmasterynow.com/
+ * Author: Hoang Nam
+ * Author URI: https://github.com/vannamhh
+ * License: GPL-2.0-or-later
+ * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: vn-lightbox-gallery
  * Domain Path: /languages
  * Requires at least: 5.8
