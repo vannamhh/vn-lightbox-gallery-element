@@ -1,133 +1,37 @@
-# Hướng dẫn sử dụng VN Lightbox Gallery Element v4.2.0
+# Usage guide
 
-## Tính năng mới: Hỗ trợ Custom Post Type
+This guide covers version 4.6.0. For installation and shortcode attributes, see the [README](README.md).
 
-Từ phiên bản 4.2.0, plugin hỗ trợ lấy dữ liệu gallery từ cả **Page** và **Custom Post Type**.
+## Gallery fields
 
-## Cách sử dụng trong UX Builder
+Galleries are stored in a post type named `gallery`, in a cloneable Meta Box group field with the ID `vn_gallery_items`. [example-metabox-config.php](example-metabox-config.php) contains the full field configuration.
 
-### 1. Thêm element VN Gallery
+The plugin reads these field IDs inside the group. Do not rename them.
 
-1. Mở trang/post trong UX Builder
-2. Tìm element **VN Gallery** trong category "Content"
-3. Kéo thả element vào vị trí mong muốn
+| Field ID | Type | Description |
+| --- | --- | --- |
+| `item_type` | `select` | `image` or `video`. |
+| `item_image` | `image_advanced` | Image for an `image` item. |
+| `item_video_url` | `url` | YouTube or Vimeo link for a `video` item. |
+| `item_thumbnail` | `image_advanced` | Optional thumbnail for a `video` item. |
+| `item_title` | `text` | Optional. Used as the image's alternative text, and shown below the item when `show_title` is on. |
+| `item_description` | `textarea` | Optional. Shown in the lightbox. |
 
-### 2. Cấu hình nguồn dữ liệu
+The example configuration uses `visible` rules to show only the fields that match the item type. These rules need the [Meta Box Conditional Logic](https://docs.metabox.io/extensions/meta-box-conditional-logic/) extension.
 
-#### Option 1: Lấy từ Page (mặc định)
+## Video links
 
-1. **Nguồn Gallery**: Chọn "Page"
-2. **Chọn trang Gallery**: Chọn page có chứa dữ liệu gallery
-   - Hoặc để trống để lấy từ trang hiện tại
+- YouTube: `watch`, `youtu.be`, `embed`, `shorts` and `live` links.
+- Vimeo: `vimeo.com/123456789` and `vimeo.com/video/123456789` links.
 
-#### Option 2: Lấy từ Custom Post Type
+## Options removed in 4.5.0
 
-1. **Nguồn Gallery**: Chọn "Custom Post Type"
-2. **Loại Custom Post**: Chọn loại custom post type (ví dụ: Product, Portfolio, etc.)
-3. **Chọn Custom Post**: Chọn custom post cụ thể có chứa dữ liệu gallery
-
-### 3. Các tùy chọn khác
-
-- **Hiển thị Nút Lọc**: Bật/tắt nút lọc theo loại (Tất cả/Hình ảnh/Video)
-- **Hiển thị Tiêu đề**: Bật/tắt hiển thị tiêu đề của từng item
-- **Class**: Thêm custom CSS class cho wrapper
-
-## Sử dụng Shortcode trực tiếp
-
-### Với Page
-
-```php
-// Lấy từ page cụ thể
-[vn_gallery source_type="page" page_id="123" filters="true" show_title="true"]
-
-// Lấy từ page hiện tại
-[vn_gallery source_type="page" filters="true"]
-```
-
-### Với Custom Post Type
-
-```php
-// Lấy từ custom post cụ thể
-[vn_gallery source_type="custom_post" custom_post_type="product" custom_post_id="456" filters="true" show_title="true"]
-
-// Với class tùy chỉnh
-[vn_gallery source_type="custom_post" custom_post_id="456" class="my-custom-gallery"]
-```
-
-### Tương thích ngược
-
-Plugin vẫn hỗ trợ cú pháp cũ:
-
-```php
-[vn_gallery post_id="123"]
-[vn_gallery post_id="123" filters="false"]
-```
-
-## Các tham số shortcode
-
-| Tham số | Kiểu | Mặc định | Mô tả |
-|---------|------|----------|-------|
-| `source_type` | string | 'page' | Nguồn dữ liệu: 'page' hoặc 'custom_post' |
-| `page_id` | int | 0 | ID của page (dùng khi source_type='page') |
-| `custom_post_type` | string | '' | Loại custom post type |
-| `custom_post_id` | int | 0 | ID của custom post (dùng khi source_type='custom_post') |
-| `post_id` | int | 0 | (Deprecated) ID của post/page - dùng page_id hoặc custom_post_id |
-| `filters` | boolean | true | Hiển thị nút lọc |
-| `show_title` | boolean | false | Hiển thị tiêu đề item |
-| `class` | string | '' | Custom CSS class |
-
-## Lưu ý quan trọng
-
-1. **Dữ liệu MetaBox**: Đảm bảo page hoặc custom post đã có dữ liệu gallery được tạo bằng MetaBox
-2. **Custom Post Type**: Custom post type phải được đăng ký với `'public' => true`
-3. **Field ID**: Mặc định plugin sử dụng field ID `vn_gallery_items` của MetaBox
-4. **Flatsome Theme**: Plugin yêu cầu Flatsome Theme để hoạt động với UX Builder
-
-## Ví dụ thực tế
-
-### Ví dụ 1: Gallery sản phẩm từ WooCommerce
-
-```php
-[vn_gallery source_type="custom_post" custom_post_type="product" custom_post_id="789" filters="true" show_title="true" class="product-gallery"]
-```
-
-### Ví dụ 2: Portfolio gallery từ custom post type
-
-```php
-[vn_gallery source_type="custom_post" custom_post_type="portfolio" custom_post_id="234" filters="true" class="portfolio-grid"]
-```
-
-### Ví dụ 3: Gallery trên trang giới thiệu
-
-```php
-[vn_gallery source_type="page" page_id="56" filters="true" show_title="false"]
-```
+Versions before 4.5.0 could read a gallery from any page or post. These attributes no longer have any effect: `post_id`, `page_id`, `source_type`, `custom_post_type` and `custom_post_id`. Move the items to a `gallery` post and use `gallery_id`.
 
 ## Troubleshooting
 
-### Không hiển thị dữ liệu
+**Nothing is shown.** Error messages are visible only to administrators, so view the page while logged in as one. Check that `gallery_id` belongs to a published `gallery` post, that Meta Box is active and that the gallery has items.
 
-1. Kiểm tra MetaBox plugin đã được kích hoạt
-2. Kiểm tra dữ liệu gallery đã được nhập trong page/post
-3. Kiểm tra field ID có đúng không (mặc định: `vn_gallery_items`)
-4. Nếu là custom post type, kiểm tra xem nó có được đăng ký public không
+**An item is missing.** Items without a link or a thumbnail are skipped. When `WP_DEBUG` is on, the reason is written to the PHP error log.
 
-### Dropdown không hiển thị custom post types
-
-- Đảm bảo custom post type được đăng ký với:
-  ```php
-  'public' => true,
-  '_builtin' => false
-  ```
-
-### Lỗi hiển thị trong admin
-
-- Bật WP_DEBUG để xem thông tin chi tiết
-- Kiểm tra console browser để xem lỗi JavaScript
-- Kiểm tra file error log của WordPress
-
-## Hỗ trợ
-
-Nếu gặp vấn đề, vui lòng liên hệ:
-- Email: support@wpmasterynow.com
-- Website: https://wpmasterynow.com/
+**The gallery data looks wrong.** With `WP_DEBUG` on, open the gallery post as an administrator and add `?vn_gallery_debug=1` to its address to see the data the plugin reads.
