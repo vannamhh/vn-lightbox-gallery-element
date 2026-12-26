@@ -101,6 +101,21 @@
     list-style: none;
 }
 
+/*
+ * The grid also has Flatsome's .row class, whose display: flex wins when
+ * flatsome.css loads later. The element selector is just specific enough to
+ * win in any order. Theme rules that use two or more classes still override it.
+ */
+div.vn-gallery-grid {
+    display: grid;
+}
+
+/* UX Builder placeholder: Flatsome limits .col to a fraction of its grid cell. */
+div.vn-gallery-grid > .col {
+    max-width: 100%;
+    padding: 0;
+}
+
 .gallery-filter .vn-gallery-grid {
     gap: 0;
 }
@@ -413,9 +428,21 @@
     right: calc(var(--vn-mfp-unit-56) - var(--vn-mfp-arrow-width) / 2);
 }
 
-/* Arrow icon - Using Flatsome icon if available */
+/*
+ * Arrow icon: inline SVG, no icon font needed. It is set through `content` only,
+ * so a theme can replace it with its own `content` value.
+ *
+ * Clicks must land on the button: Flatsome 3.19 closes the lightbox when the
+ * click target is the icon.
+ */
+.mfp-gallery .mfp-arrow .fb-icon-arrow {
+    display: flex;
+    pointer-events: none;
+}
+
 .mfp-gallery .mfp-arrow .fb-icon-arrow::before {
-    content: '\ea04';
+    content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7' stroke='%23000' stroke-opacity='.55' stroke-width='5'/%3E%3Cpath d='M9 5l7 7-7 7' stroke='%23fff' stroke-width='2.5'/%3E%3C/svg%3E");
+    line-height: 0;
 }
 
 /* ==========================================================================

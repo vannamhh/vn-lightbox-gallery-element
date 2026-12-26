@@ -58,17 +58,12 @@ The filter buttons, element labels and error messages are in Vietnamese. The plu
 
 See the [usage guide](USAGE-GUIDE.md) for the field list and troubleshooting.
 
-### Known issues
-
-**Columns.** If Flatsome's stylesheet loads after the plugin's, the gallery shows one item per row whatever the column settings are. This CSS, added to your child theme, restores the columns:
-
-```css
-.vn-gallery-grid.row { display: grid; }
-```
-
-**Lightbox arrows.** The previous and next buttons work, but their icon belongs to an icon font that is not included. Without that font, the buttons show an empty box. Set your own icon on `.mfp-gallery .mfp-arrow .fb-icon-arrow::before`.
-
 ## Changelog
+
+### 4.6.1
+
+- Fix the column settings on sites where Flatsome's stylesheet loads after the plugin's.
+- Fix the lightbox arrows on sites without a specific icon font.
 
 ### 4.6.0
 
