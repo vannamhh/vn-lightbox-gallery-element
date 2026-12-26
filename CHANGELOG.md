@@ -1,5 +1,16 @@
 # Changelog
 
+## 4.6.1 - 2026-12-26
+
+### Fixed
+
+- Column settings had no effect when Flatsome's stylesheet loaded after the plugin's, and the gallery showed one item per row.
+- The lightbox arrows showed an empty box on sites without a specific icon font. The icon is now an inline SVG.
+- With Flatsome 3.19, clicking the arrow icon itself closed the lightbox.
+- The lightbox opened in the lower half of the window and ran past the bottom edge. It is now centered, and images, videos and captions fit in the window. Images are shown whole instead of cropped.
+- With Flatsome 3.20, lightbox captions showed their HTML tags.
+- Placeholder items in UX Builder keep the full width of their column.
+
 ## 4.6.0 - 2026-09-23
 
 ### Security

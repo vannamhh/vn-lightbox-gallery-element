@@ -3,7 +3,7 @@
  * Plugin Name: VN Lightbox Gallery Element
  * Plugin URI: https://github.com/vannamhh/vn-lightbox-gallery-element
  * Description: Flatsome UX Builder element that displays image and video galleries from Meta Box fields in a lightbox.
- * Version: 4.6.0
+ * Version: 4.6.1
  * Author: Hoang Nam
  * Author URI: https://github.com/vannamhh
  * License: GPL-2.0-or-later
@@ -24,7 +24,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Define plugin constants.
-define( 'VN_LIGHTBOX_GALLERY_VERSION', '4.6.0' );
+define( 'VN_LIGHTBOX_GALLERY_VERSION', '4.6.1' );
 define( 'VN_LIGHTBOX_GALLERY_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'VN_LIGHTBOX_GALLERY_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'VN_LIGHTBOX_GALLERY_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );
