@@ -1,5 +1,12 @@
 # Changelog
 
+## 4.6.2 - 2026-12-26
+
+### Fixed
+
+- The plugin's lightbox styles also applied to Flatsome's own gallery and image lightboxes on the same page, and those opened too low. The styles now apply only to this plugin's lightbox.
+- With Flatsome 3.20, the message for an image that cannot load showed its HTML tags.
+
 ## 4.6.1 - 2026-12-26
 
 ### Fixed

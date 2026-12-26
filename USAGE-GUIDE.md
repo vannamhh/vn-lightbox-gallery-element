@@ -1,6 +1,6 @@
 # Usage guide
 
-This guide covers version 4.6.1. For installation and shortcode attributes, see the [README](README.md).
+This guide covers version 4.6.2. For installation and shortcode attributes, see the [README](README.md).
 
 ## Gallery fields
 
