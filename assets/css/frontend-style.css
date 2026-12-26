@@ -372,6 +372,67 @@ div.vn-gallery-grid > .col {
 }
 
 /* ==========================================================================
+   Magnific Popup - Position and Size
+   ==========================================================================
+   Every gallery lightbox on the page has .mfp-gallery, so these rules use the
+   plugin's own class. Three classes also beat Flatsome's .mfp-ready rules in
+   any load order.
+   ========================================================================== */
+.mfp-wrap.vn-gallery-lightbox .mfp-content {
+    display: flex;
+    flex-direction: column;
+    max-width: 100%;
+    max-height: calc(100% - 80px);
+    transform: translateY(-50%);
+}
+
+/* White panel: grows with its content, shrinks to fit the window. */
+.mfp-wrap.vn-gallery-lightbox .mfp-figure,
+.mfp-wrap.vn-gallery-lightbox .mfp-iframe-scaler {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: auto;
+    padding: var(--vn-mfp-unit-56);
+    background-color: var(--vn-gallery-white);
+}
+
+/* Keep Magnific Popup's hidden states. */
+.mfp-wrap.vn-gallery-lightbox .mfp-s-error .mfp-content,
+.mfp-wrap.vn-gallery-lightbox .mfp-figure.mfp-loading {
+    display: none;
+}
+
+.mfp-wrap.vn-gallery-lightbox .mfp-img {
+    height: auto;
+    min-height: 0;
+    object-fit: contain;
+}
+
+.mfp-wrap.vn-gallery-lightbox .mfp-iframe {
+    position: static;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+    padding: 0;
+    background-color: #000;
+}
+
+/* Caption: below the media, scrolls when it is long. */
+.mfp-wrap.vn-gallery-lightbox .mfp-bottom-bar {
+    position: static;
+    flex: none;
+    width: auto;
+    max-height: min(30vh, 38vw);
+    margin: 0 calc(var(--vn-mfp-unit-56) * -1) calc(var(--vn-mfp-unit-56) * -1);
+    padding: 0;
+    overflow-y: auto;
+    background-color: var(--vn-gallery-white);
+}
+
+/* ==========================================================================
    Magnific Popup - Navigation Arrows
    ========================================================================== */
 .mfp-gallery .mfp-arrow {

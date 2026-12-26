@@ -21,20 +21,6 @@
 	var YOUTUBE_EMBED = 'https://www.youtube.com/embed/%id%?autoplay=1&mute=1&rel=0';
 
 	/**
-	 * Escape HTML for safe output.
-	 * @param {string} text - Text to escape.
-	 * @return {string} Escaped text.
-	 */
-	function escapeHtml(text) {
-		return String(text || '')
-			.replace(/&/g, '&amp;')
-			.replace(/</g, '&lt;')
-			.replace(/>/g, '&gt;')
-			.replace(/"/g, '&quot;')
-			.replace(/'/g, '&#039;');
-	}
-
-	/**
 	 * Build an iframe id resolver from a regex (first capture group = video ID).
 	 * Falls back to the raw URL so Magnific Popup never embeds "null".
 	 * @param {RegExp} pattern - Regex pattern.
@@ -53,7 +39,7 @@
 	 * Magnific Popup configuration (items are added at open time).
 	 */
 	var MFP_CONFIG = {
-		mainClass: 'mfp-fade mfp-img-mobile',
+		mainClass: 'mfp-fade mfp-img-mobile vn-gallery-lightbox',
 		removalDelay: 300,
 		closeOnContentClick: false,
 		closeBtnInside: false,
@@ -98,9 +84,11 @@
 			 * show the description, hide the bottom bar when there is none.
 			 */
 			markupParse: function(template, values, item) {
-				var desc = (item.data && item.data.description) || '';
-				values.title = desc ? '<div class="mfp-description">' + escapeHtml(desc) + '</div>' : '';
-				template.find('.mfp-bottom-bar').toggle(!!desc);
+				var caption = (item.data && item.data.caption) || '';
+				// Set the text here: Magnific Popup versions differ in how they treat HTML in values.
+				values.title = false;
+				template.find('.mfp-title').empty().append(caption ? $('<div class="mfp-description"></div>').text(caption) : '');
+				template.find('.mfp-bottom-bar').toggle(!!caption);
 			}
 		}
 	};
@@ -128,7 +116,7 @@
 			return {
 				src: $link.attr('href'),
 				type: $link.attr('data-type') === 'video' ? 'iframe' : 'image',
-				description: $link.attr('data-description') || ''
+				caption: $link.attr('data-description') || ''
 			};
 		}).get();
 

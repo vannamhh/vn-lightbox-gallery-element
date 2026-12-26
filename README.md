@@ -64,6 +64,7 @@ See the [usage guide](USAGE-GUIDE.md) for the field list and troubleshooting.
 
 - Fix the column settings on sites where Flatsome's stylesheet loads after the plugin's.
 - Fix the lightbox arrows on sites without a specific icon font.
+- Center the lightbox, fit images, videos and captions in the window, and fix captions that showed HTML tags.
 
 ### 4.6.0
 
