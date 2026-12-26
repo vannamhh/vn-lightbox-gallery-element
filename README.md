@@ -60,6 +60,11 @@ See the [usage guide](USAGE-GUIDE.md) for the field list and troubleshooting.
 
 ## Changelog
 
+### 4.6.2
+
+- Stop the lightbox styles from changing Flatsome's own gallery and image lightboxes.
+- Fix the message for an image that cannot load, which showed HTML tags.
+
 ### 4.6.1
 
 - Fix the column settings on sites where Flatsome's stylesheet loads after the plugin's.

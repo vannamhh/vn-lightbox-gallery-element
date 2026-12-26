@@ -44,6 +44,7 @@
 		closeOnContentClick: false,
 		closeBtnInside: false,
 		fixedContentPos: true,
+		allowHTMLInStatusIndicator: true, // tError contains a link.
 		gallery: {
 			enabled: true,
 			navigateByImgClick: true,

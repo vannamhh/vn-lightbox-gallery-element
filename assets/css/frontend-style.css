@@ -284,8 +284,13 @@ div.vn-gallery-grid > .col {
 
 /* ==========================================================================
    Magnific Popup - Gallery Mode
+   ==========================================================================
+   Flatsome's own lightboxes also use .mfp-gallery, so every lightbox rule here
+   needs the plugin's .vn-gallery-lightbox class. It replaces .mfp-gallery one
+   for one: the specificity is the same, and theme CSS that targets
+   .mfp-gallery still overrides these rules.
    ========================================================================== */
-.mfp-gallery {
+:where(.mfp-wrap).vn-gallery-lightbox {
     --vn-mfp-unit-56: clamp(2.1rem, 2.9166666667vw, 5.6rem);
     --vn-mfp-arrow-width: clamp(3.6rem, calc(2.15385rem + 1.7949vw), 5.6rem);
     inset: 0;
@@ -296,23 +301,23 @@ div.vn-gallery-grid > .col {
 }
 
 @media (max-width: 768px) {
-    .mfp-gallery {
+    :where(.mfp-wrap).vn-gallery-lightbox {
         max-width: 90%;
     }
 }
 
 /* Container */
-.mfp-gallery .mfp-container {
+.vn-gallery-lightbox .mfp-container {
     inset: 0;
     padding: 0;
 }
 
-.mfp-gallery .mfp-container::before {
+.vn-gallery-lightbox .mfp-container::before {
     content: none;
 }
 
 /* Content */
-.mfp-gallery .mfp-content {
+.vn-gallery-lightbox .mfp-content {
     margin: 0 auto;
     width: 100%;
     max-width: 100%;
@@ -321,8 +326,8 @@ div.vn-gallery-grid > .col {
 }
 
 /* Figure and iframe */
-.mfp-gallery .mfp-iframe,
-.mfp-gallery .mfp-figure {
+.vn-gallery-lightbox .mfp-iframe,
+.vn-gallery-lightbox .mfp-figure {
     height: auto;
     aspect-ratio: 47.3 / 31.532;
     background-color: var(--vn-gallery-white);
@@ -330,16 +335,16 @@ div.vn-gallery-grid > .col {
     margin: 0 auto;
 }
 
-.mfp-gallery .mfp-iframe {
+.vn-gallery-lightbox .mfp-iframe {
     height: 100%;
 }
 
-.mfp-gallery .mfp-figure::after {
+.vn-gallery-lightbox .mfp-figure::after {
     content: none;
 }
 
 /* Image */
-.mfp-gallery img.mfp-img {
+.vn-gallery-lightbox img.mfp-img {
     max-height: 100% !important;
     height: 100%;
     width: 100%;
@@ -348,18 +353,18 @@ div.vn-gallery-grid > .col {
 }
 
 /* Counter - Hidden in gallery mode */
-.mfp-gallery .mfp-counter {
+.vn-gallery-lightbox .mfp-counter {
     display: none;
 }
 
 /* Bottom bar */
-.mfp-gallery .mfp-bottom-bar {
+.vn-gallery-lightbox .mfp-bottom-bar {
     background-color: transparent;
     padding: 0;
 }
 
 /* Title */
-.mfp-gallery .mfp-title {
+.vn-gallery-lightbox .mfp-title {
     text-align: left;
     font-weight: 700;
     font-size: var(--vn-fs-20);
@@ -374,9 +379,7 @@ div.vn-gallery-grid > .col {
 /* ==========================================================================
    Magnific Popup - Position and Size
    ==========================================================================
-   Every gallery lightbox on the page has .mfp-gallery, so these rules use the
-   plugin's own class. Three classes also beat Flatsome's .mfp-ready rules in
-   any load order.
+   Three classes beat Flatsome's .mfp-ready rules in any load order.
    ========================================================================== */
 .mfp-wrap.vn-gallery-lightbox .mfp-content {
     display: flex;
@@ -435,7 +438,7 @@ div.vn-gallery-grid > .col {
 /* ==========================================================================
    Magnific Popup - Navigation Arrows
    ========================================================================== */
-.mfp-gallery .mfp-arrow {
+.vn-gallery-lightbox .mfp-arrow {
     width: var(--vn-mfp-arrow-width);
     min-height: var(--vn-mfp-arrow-width);
     height: auto;
@@ -455,11 +458,11 @@ div.vn-gallery-grid > .col {
     justify-content: center;
 }
 
-.mfp-gallery .mfp-arrow::after {
+.vn-gallery-lightbox .mfp-arrow::after {
     content: none;
 }
 
-.mfp-gallery .mfp-arrow::before {
+.vn-gallery-lightbox .mfp-arrow::before {
     font-family: inherit;
     border: 0;
     margin: 0;
@@ -468,24 +471,24 @@ div.vn-gallery-grid > .col {
     height: auto;
 }
 
-.mfp-gallery .mfp-arrow:hover,
-.mfp-gallery .mfp-arrow:focus {
+.vn-gallery-lightbox .mfp-arrow:hover,
+.vn-gallery-lightbox .mfp-arrow:focus {
     opacity: 1;
 }
 
-.mfp-gallery .mfp-arrow:active {
+.vn-gallery-lightbox .mfp-arrow:active {
     top: 50%;
     margin-top: calc(var(--vn-mfp-arrow-width) / 2 * -1);
 }
 
 /* Left arrow */
-.mfp-gallery .mfp-arrow.mfp-arrow-left {
+.vn-gallery-lightbox .mfp-arrow.mfp-arrow-left {
     transform: rotate(180deg);
     left: calc(var(--vn-mfp-unit-56) - var(--vn-mfp-arrow-width) / 2);
 }
 
 /* Right arrow */
-.mfp-gallery .mfp-arrow.mfp-arrow-right {
+.vn-gallery-lightbox .mfp-arrow.mfp-arrow-right {
     right: calc(var(--vn-mfp-unit-56) - var(--vn-mfp-arrow-width) / 2);
 }
 
@@ -496,12 +499,12 @@ div.vn-gallery-grid > .col {
  * Clicks must land on the button: Flatsome 3.19 closes the lightbox when the
  * click target is the icon.
  */
-.mfp-gallery .mfp-arrow .fb-icon-arrow {
+.vn-gallery-lightbox .mfp-arrow .fb-icon-arrow {
     display: flex;
     pointer-events: none;
 }
 
-.mfp-gallery .mfp-arrow .fb-icon-arrow::before {
+.vn-gallery-lightbox .mfp-arrow .fb-icon-arrow::before {
     content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7' stroke='%23000' stroke-opacity='.55' stroke-width='5'/%3E%3Cpath d='M9 5l7 7-7 7' stroke='%23fff' stroke-width='2.5'/%3E%3C/svg%3E");
     line-height: 0;
 }
@@ -509,29 +512,29 @@ div.vn-gallery-grid > .col {
 /* ==========================================================================
    Magnific Popup - Fade Animation
    ========================================================================== */
-.mfp-fade.mfp-bg {
+.vn-gallery-lightbox.mfp-bg {
     opacity: 0;
     transition: all 0.3s ease-out;
 }
 
-.mfp-fade.mfp-bg.mfp-ready {
+.vn-gallery-lightbox.mfp-bg.mfp-ready {
     opacity: 0.8;
 }
 
-.mfp-fade.mfp-bg.mfp-removing {
+.vn-gallery-lightbox.mfp-bg.mfp-removing {
     opacity: 0;
 }
 
-.mfp-fade.mfp-wrap .mfp-content {
+.vn-gallery-lightbox.mfp-wrap .mfp-content {
     opacity: 0;
     transition: all 0.3s ease-out;
 }
 
-.mfp-fade.mfp-wrap.mfp-ready .mfp-content {
+.vn-gallery-lightbox.mfp-wrap.mfp-ready .mfp-content {
     opacity: 1;
 }
 
-.mfp-fade.mfp-wrap.mfp-removing .mfp-content {
+.vn-gallery-lightbox.mfp-wrap.mfp-removing .mfp-content {
     opacity: 0;
 }
 
